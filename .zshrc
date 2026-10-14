@@ -37,25 +37,6 @@ export PATH="/usr/local/bin:$PATH"
 # wezterm on mac with tmux seemed to need this?
 stty icrnl
 export PATH="/opt/homebrew/opt/openjdk@17/bin:$PATH"
-
-# CLDR
-autoload -U +X bashcompinit && bashcompinit
-autoload -U +X compinit && compinit
-source "$(brew --prefix)/lib/cloudera-cloud-users.sh"
-# to speedup mow wrapper
-export MOW_AUTH_TOOL=none
-
-# asdf
-. /opt/homebrew/opt/asdf/libexec/asdf.sh
-export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
-fpath=(${ASDF_DATA_DIR:-$HOME/.asdf}/completions $fpath)
-autoload -Uz compinit && compinit
-. ~/.asdf/plugins/java/set-java-home.zsh
-export PATH="$GOPATH/bin:$PATH"
-export PATH="$(go env GOPATH)/bin:$PATH"
-
-export TFENV_ARCH=amd64
-export PATH="/opt/homebrew/opt/postgresql@17/bin:$PATH"
 export PATH="/opt/homebrew/bin:$PATH"
 export GPG_TTY="$(tty)"
 export SSH_AUTH_SOCK=$(gpgconf --list-dirs agent-ssh-socket)

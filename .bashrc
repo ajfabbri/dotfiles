@@ -98,17 +98,5 @@ export NODE_PATH="$NPM_PACKAGES/lib/node_modules:$NODE_PATH"
 export PATH=$PATH:$HOME/.local/bin
 eval "$(direnv hook bash)"
 
-# asdf
-export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
-. ~/.asdf/plugins/java/set-java-home.bash
-# append completions to fpath
-fpath=(${ASDF_DATA_DIR:-$HOME/.asdf}/completions $fpath)
-# initialise completions with ZSH's compinit
-autoload -Uz compinit && compinit
-
 # opencode
 export GITHUB_MCP_PAT=$(cat ~/.config/github_mcp_pat.txt)
-
-# CLDR
-source "$(brew --prefix)/lib/cloudera-cloud-users.sh"
-export MOW_AUTH_TOOL=none
