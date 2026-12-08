@@ -7,7 +7,7 @@
       // "rm -rf *": "ask",
       // "rm -f *": "ask",
 
-      // CLDR requirements
+      // work requirements
       "bash": "ask", "write": "ask", "external_directory": "ask"
 
     }
@@ -21,8 +21,11 @@
       "headers": {
         "Authorization": "Bearer {env:GITHUB_MCP_PAT}"
       }
+    },
+    "aws-mcp": {
+      "type": "remote",
+      "url": "https://aws-mcp.us-east-1.api.aws/mcp",
+      "enabled": true
     }
-  },
-  "provider": { }
   }
 }

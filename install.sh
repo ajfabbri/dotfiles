@@ -56,7 +56,7 @@ fi
 
 # general config
 ALL=".gitconfig .ideavimrc .tmux.conf .config/nvim .zshrc .bashrc .profile .editorconfig"
-ALL+=" .wezterm.lua .config/opencode/opencode.jsonc"
+ALL+=" .wezterm.lua .config/opencode"
 
 info "Backing up existing stuff to .dotfilesbackup"
 rsync -abL $ALL .dotfilesbackup/ || info "Ignoring missing files; new install"

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "attention": {
+    "notifications": true,
+    "sound": true,
+    "volume": 0.8
+  },
+  "debug": {
+    "devtools": true
+  },
+  "experimental": {
+    "client-mcp": true,
+    "new-designs": true
+  },
+  "session": {
+    "sidebar": "hide",
+    "scrollbar": true
+  },
+  "tabs": {
+    "mode": "off",
+    "indicators": "numbers"
+  },
+  "diffs": {
+    "view": "auto",
+    "single": false
+  }
+}
