@@ -179,7 +179,33 @@ vim.api.nvim_create_autocmd("FileType", {
 require('gitsigns').setup()
 
 -- mason
+-- Provides :Mason for manual installs; it does not automatically install servers.
+-- Python tools are managed with uv: ~/dotfiles/install.sh --python-tools
 require('mason').setup()
+
+vim.api.nvim_create_autocmd('FileType', {
+    group = vim.api.nvim_create_augroup('python_tool_check', { clear = true }),
+    pattern = 'python',
+    once = true,
+    callback = function()
+        local missing = {}
+        for _, tool in ipairs({ 'ruff', 'ty' }) do
+            if vim.fn.executable(tool) == 0 then
+                table.insert(missing, tool)
+            end
+        end
+        if #missing > 0 then
+            vim.schedule(function()
+                vim.notify(
+                    "Python tools missing from Neovim's PATH: " .. table.concat(missing, ', ')
+                    .. "\nRun ~/dotfiles/install.sh --python-tools, then restart Neovim."
+                    .. "\nIf already installed, check :echo exepath('ruff') and :echo exepath('ty').",
+                    vim.log.levels.WARN
+                )
+            end)
+        end
+    end,
+})
 
 -- treesitter
 vim.api.nvim_create_autocmd('FileType', {
@@ -220,6 +246,7 @@ require('copilot_cmp').setup()
 
 -- neoformat
 vim.g.neoformat_try_node_exe = 1
+vim.g.neoformat_enabled_python = { 'ruff' }
 
 -- CMP
 local cmp = require('cmp')
@@ -265,7 +292,8 @@ local lsps = {
     { "clangd", },
     { "jdtls" },
     { "lua_ls" },
-    { "pyright" },
+    { "ruff" },
+    { "ty" },
     { "ts_ls" },
 }
 
@@ -320,8 +348,8 @@ end, {})
 
 
 -- nvim-lint
+-- Python diagnostics come from Ruff and ty via LSP.
 require('lint').linters_by_ft = {
-    python = { 'flake8' },
     typescript = { 'eslint' },
 }
 
