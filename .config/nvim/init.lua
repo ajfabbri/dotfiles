@@ -110,6 +110,8 @@ require('lazy').setup({
         "pavanbhat1999/figlet.nvim",
 		dependencies = "numToStr/Comment.nvim",
     },
+    -- diffview
+    { "sindrets/diffview.nvim", },
   },
   checker = { enabled = true },
 })
